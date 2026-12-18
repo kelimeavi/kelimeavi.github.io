@@ -23,6 +23,7 @@ function doPost(e) {
     ozetGuncelle(d, tur);
     return cevap('ok');
   } catch (err) {
+    console.error(err);
     return cevap('hata');
   } finally {
     lock.releaseLock();
@@ -85,9 +86,23 @@ function cevap(t) {
 
 // Kurulumu denemek için: düzenleyicide bu fonksiyonu seçip Çalıştır'a basın.
 // Tabloya T-0000 kodlu bir deneme satırı eklenir; sonra silebilirsiniz.
+// Sonucu Görünüm > Günlükler (Yürütme günlüğü) bölümünde görürsünüz.
 function deneme() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    Logger.log('UYARI: Bu komut dosyası bir tabloya bağlı değil. Tabloyu açıp Uzantılar > Apps Script menüsünden kodu oraya yapıştırın.');
+    return;
+  }
+  Logger.log('Bağlı tablo: ' + ss.getName() + ' (' + ss.getUrl() + ')');
   const tarih = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  doPost({ postData: { contents: JSON.stringify({ kod: 'T-0000', grup: 'Deneme', tur: 'bulmaca', tarih: tarih,
+  const veri = { kod: 'T-0000', grup: 'Deneme', tur: 'bulmaca', tarih: tarih,
     saat: '12:00', seviye: 'A2', bulmaca_no: 1, kelime: 8, ipucu: 2, ogrenilen: 1, sure_sn: 240,
-    toplam_bulmaca: 1, oynanan_gun: 1, surum: 1 }) } });
+    toplam_bulmaca: 1, oynanan_gun: 1, surum: 1 };
+  try {
+    const sonuc = doPost({ postData: { contents: JSON.stringify(veri) } }).getContent();
+    Logger.log('doPost yanıtı: ' + sonuc);
+    if (sonuc !== 'ok') Logger.log('UYARI: Kayıt yazılamadı. Ayrıntı için yürütme günlüğündeki hata kaydına bakın.');
+  } catch (err) {
+    Logger.log('HATA: ' + err + (err && err.stack ? '\n' + err.stack : ''));
+  }
 }

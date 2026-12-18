@@ -187,7 +187,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const day=()=>store.days[today()]||(store.days[today()]={p:0,w:0,h:0,t:0});
 if(!store.tester)store.tester={id:'T-'+(1000+Math.random()*9000|0),grp:''};
 const GRP=['Sınava hazırlanıyorum','Keyif için bulmaca çözüyorum','Çocuğum ya da öğrencim için bakıyorum','İngilizcemi geliştirmek istiyorum'];
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycby-s3OFqcgv2ULRBYRu7F6_Ou2LkknaeSW0WcGiR-qjDLVUAKSUGRyZTiBUV2Vob-PqZw/exec';
 store.q=store.q||[];if(store.optout==null)store.optout=false;
 let flushing=false;
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
